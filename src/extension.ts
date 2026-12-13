@@ -81,8 +81,8 @@ function toTextChangeInputs(changes: readonly vscode.TextDocumentContentChangeEv
   }));
 }
 
-class SuperKevController implements vscode.Disposable {
-  private readonly output = vscode.window.createOutputChannel("SuperKev");
+class SuperkevinController implements vscode.Disposable {
+  private readonly output = vscode.window.createOutputChannel("Superkevin");
   private readonly status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   private readonly bursts = new EditBurstTracker();
   private client: TinykevClient;
@@ -150,7 +150,7 @@ class SuperKevController implements vscode.Disposable {
 
   public restart(): void {
     this.onConfigurationChanged();
-    void vscode.window.showInformationMessage("tinykev will restart on the next SuperKev decision.");
+    void vscode.window.showInformationMessage("tinykev will restart on the next Superkevin decision.");
   }
 
   public onActiveEditorChanged(editor: vscode.TextEditor | undefined): void {
@@ -279,7 +279,7 @@ class SuperKevController implements vscode.Disposable {
     this.clearTimer();
     const editor = vscode.window.activeTextEditor;
     if (!editor || !this.isSupportedEditor(editor) || !this.isEnabled(editor.document.uri)) {
-      this.setStatus("$(circle-slash) tinykev: off", "Open a writable file and enable SuperKev to make a decision.");
+      this.setStatus("$(circle-slash) tinykev: off", "Open a writable file and enable Superkevin to make a decision.");
       return;
     }
 
@@ -978,13 +978,13 @@ class SuperKevController implements vscode.Disposable {
     const message = error instanceof Error ? error.message : String(error);
     this.output.appendLine(message);
     this.status.text = "$(error) tinykev: error";
-    this.status.tooltip = `${message}\n\nClick to retry. See the SuperKev output for details.`;
+    this.status.tooltip = `${message}\n\nClick to retry. See the Superkevin output for details.`;
     this.status.backgroundColor = new vscode.ThemeColor("statusBarItem.errorBackground");
   }
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-  const controller = new SuperKevController(context);
+  const controller = new SuperkevinController(context);
   context.subscriptions.push(
     controller,
     vscode.commands.registerCommand("superkevin.decide", () => controller.decide("manual")),

@@ -46,7 +46,7 @@ git clone https://github.com/Cyberistic/superkevin
 cd superkevin && npm install && npm run compile
 ```
 
-Open `superkevin` in VS Code and press **F5**. Type and pause on any line—watch the `tinykev:` status item on the bottom-right (and **Output → SuperKev** for logs).
+Open `superkevin` in VS Code and press **F5**. Type and pause on any line—watch the `tinykev:` status item on the bottom-right (and **Output → Superkevin** for logs).
 
 ---
 

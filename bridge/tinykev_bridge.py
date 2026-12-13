@@ -1,4 +1,4 @@
-"""Persistent JSON-lines bridge between the SuperKev extension and tinykev."""
+"""Persistent JSON-lines bridge between the Superkevin extension and tinykev."""
 from __future__ import annotations
 
 import argparse

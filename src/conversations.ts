@@ -231,7 +231,7 @@ export interface ConversationStoreOptions {
 /**
  * Lazily caches the workspace's VS Code Chat conversations using fs.watch + mtime/size checks,
  * avoiding continuous SQLite probing unless state.vscdb actually changed, and merges in-memory
- * SuperKev turns so newly opened sessions are immediately routable.
+ * Superkevin turns so newly opened sessions are immediately routable.
  */
 export class ConversationStore {
   private readonly dbPath: string | undefined;
@@ -292,7 +292,7 @@ export class ConversationStore {
     return this.mergeEntries(vsEntries).slice(0, this.maxConversations);
   }
 
-  /** Record a prompt SuperKev just sent so routing sees it immediately even before SQLite flushes. */
+  /** Record a prompt Superkevin just sent so routing sees it immediately even before SQLite flushes. */
   public recordTurn(turn: RecordedConversationTurn): string {
     const nowMs = turn.timestampMs ?? Date.now();
     let record: LocalSessionRecord | undefined;

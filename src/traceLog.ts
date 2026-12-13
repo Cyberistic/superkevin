@@ -42,7 +42,7 @@ export class TraceLogger {
       await appendFile(target, payload, "utf8");
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      this.onError(`SuperKev trace log write failed (${target}): ${detail}`);
+      this.onError(`Superkevin trace log write failed (${target}): ${detail}`);
     }
   }
 }

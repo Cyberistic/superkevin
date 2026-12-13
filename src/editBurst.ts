@@ -113,7 +113,7 @@ export function diffLineEdit(
 }
 
 /**
- * Tracks the pre-edit baseline of the active line across a typing burst so SuperKev knows
+ * Tracks the pre-edit baseline of the active line across a typing burst so Superkevin knows
  * the exact text the user just typed—for both Kev context and lossless cleanup.
  */
 export class EditBurstTracker {

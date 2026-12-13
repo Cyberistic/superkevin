@@ -114,7 +114,7 @@ test("ConversationStore caches SQLite reads, invalidates on file changes, and me
       assert.equal(store.getCacheStats().dbReads, 1);
       assert.equal(store.getCacheStats().statHits, 20);
 
-      // Recording a SuperKev turn makes it immediately visible before SQLite updates.
+      // Recording a Superkevin turn makes it immediately visible before SQLite updates.
       const localId = store.recordTurn({
         targetSessionId: undefined,
         targetLocalId: undefined,

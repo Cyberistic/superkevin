@@ -1,6 +1,6 @@
 {
   "name": "superkevin",
-  "displayName": "SuperKev",
+  "displayName": "Superkevin",
   "description": "Let tinykev decide when to hand the current line to VS Code inline autocomplete, a background Chat question, or a coding Agent task—routing across existing or new conversations.",
   "version": "0.1.0",
   "publisher": "local",
@@ -30,11 +30,11 @@
     "commands": [
       {
         "command": "superkevin.decide",
-        "title": "SuperKev: Ask tinykev"
+        "title": "Superkevin: Ask tinykev"
       },
       {
         "command": "superkevin.restart",
-        "title": "SuperKev: Restart TinyKev"
+        "title": "Superkevin: Restart tinykev"
       }
     ],
     "keybindings": [
@@ -50,7 +50,7 @@
       }
     ],
     "configuration": {
-      "title": "SuperKev",
+      "title": "Superkevin",
       "properties": {
         "superkevin.enabled": {
           "type": "boolean",
@@ -60,7 +60,7 @@
         "superkevin.automatic": {
           "type": "boolean",
           "default": true,
-          "description": "Ask tinykev after debounced keystrokes. When off, use the SuperKev command or click the status item."
+          "description": "Ask tinykev after debounced keystrokes. When off, use the Superkevin command or click the status item."
         },
         "superkevin.keepWarm": {
           "type": "boolean",

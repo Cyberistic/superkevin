@@ -132,7 +132,7 @@ export class TinykevClient {
     });
     this.startupTimeout = setTimeout(() => {
       if (!this.ready && this.child) {
-        const error = new Error("tinykev timed out while loading the model (120s). See Output -> SuperKev.");
+        const error = new Error("tinykev timed out while loading the model (120s). See Output -> Superkevin.");
         const stale = this.child;
         this.child = undefined;
         stale.kill();
