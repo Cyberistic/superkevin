@@ -1,0 +1,158 @@
+{
+  "name": "superkevin",
+  "displayName": "SuperKev",
+  "description": "Let tinykev decide when to hand the current line to VS Code inline autocomplete, a background Chat question, or a coding Agent task—routing across existing or new conversations.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Cyberistic/superkevin.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "superkevin.decide",
+        "title": "SuperKev: Ask tinykev"
+      },
+      {
+        "command": "superkevin.restart",
+        "title": "SuperKev: Restart TinyKev"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "superkevin.accept",
+        "key": "tab",
+        "when": "editorTextFocus && inlineSuggestionVisible && !editorReadonly && !editorHasSelection && superkevin.replacing"
+      },
+      {
+        "command": "superkevin.cancel",
+        "key": "escape",
+        "when": "editorTextFocus && inlineSuggestionVisible && superkevin.replacing"
+      }
+    ],
+    "configuration": {
+      "title": "SuperKev",
+      "properties": {
+        "superkevin.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable tinykev-powered autocomplete and background question decisions."
+        },
+        "superkevin.automatic": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask tinykev after debounced keystrokes. When off, use the SuperKev command or click the status item."
+        },
+        "superkevin.keepWarm": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the Python process and tinykev model loaded between decisions. Disable to unload after every decision; this uses less idle memory but makes the next debounced decision slower."
+        },
+        "superkevin.tinykevPath": {
+          "type": "string",
+          "default": "../tinykev",
+          "description": "Path to the tinykev checkout. Relative paths are resolved from this extension's directory."
+        },
+        "superkevin.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable used to run tinykev."
+        },
+        "superkevin.model": {
+          "type": "string",
+          "default": "jaredpalmer/kev-0.8b",
+          "description": "Kev model hub ID, hub ID at a revision, or local run directory."
+        },
+        "superkevin.maxContext": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 256,
+          "maximum": 65536,
+          "description": "tinykev context size. Larger values need more memory."
+        },
+        "superkevin.contextChars": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 500,
+          "maximum": 100000,
+          "description": "Maximum number of editor characters sent to tinykev. Keep this within maxContext's token capacity."
+        },
+        "superkevin.debounceMs": {
+          "type": "number",
+          "default": 450,
+          "minimum": 100,
+          "maximum": 5000,
+          "description": "Pause after typing before asking tinykev."
+        },
+        "superkevin.threshold": {
+          "type": "number",
+          "default": 0.38,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum Kev probability required to replace the entire current line for an instruction or standalone question."
+        },
+        "superkevin.requestTimeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 1000,
+          "maximum": 120000,
+          "description": "Timeout for a decision after the tinykev model has loaded."
+        },
+        "superkevin.tracePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to a local JSONL file for logging Kev decisions and implicit user outcomes (Tab accept, Escape cancel, Undo) to build eval cases."
+        },
+        "superkevin.routeConversations": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a Chat question or Agent task triggers, ask tinykev whether to continue/steer an existing workspace conversation or start a new one."
+        },
+        "superkevin.maxConversations": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Maximum number of recent workspace conversations considered when routing a Chat or Agent request."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "lint": "eslint src",
+    "test": "npm run compile && npm run test:node && npm run test:python",
+    "test:node": "node --test dist/test/*.test.js",
+    "test:python": "python3 -m unittest discover -s bridge -p test_*.py -v",
+    "eval": "npm run compile && node eval/run_eval.mjs",
+    "package": "npm run compile && vsce package --allow-missing-repository",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.105.0",
+    "@vscode/vsce": "^3.7.1",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}

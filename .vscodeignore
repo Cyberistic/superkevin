@@ -1,0 +1,15 @@
+.git/**
+.github/**
+.vscode/**
+src/**
+eval/**
+node_modules/**
+dist/test/**
+dist/**/*.map
+bridge/test_*.py
+*.map
+*.vsix
+eslint.config.mjs
+tsconfig.json
+**/__pycache__/**
+**/*.pyc

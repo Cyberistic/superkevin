@@ -1,0 +1,217 @@
+[
+  {
+    "name": "route_followup_shorter",
+    "category": "routing-existing",
+    "kind": "agent",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "def normalize_keys(d):\n    res = {}\n    for k, v in d.items():\n        res[k.lower()] = v\n    return res\n",
+    "currentLine": "and this one as well",
+    "prompt": "and this one as well",
+    "conversations": [
+      {
+        "id": "conv-short",
+        "sessionId": "conv-short",
+        "title": "Make parse_items shorter",
+        "mode": "agent",
+        "status": "idle",
+        "ageSec": 120,
+        "summary": "Shortened parse_items in utils.py",
+        "files": ["utils.py"]
+      },
+      {
+        "id": "conv-cache",
+        "sessionId": "conv-cache",
+        "title": "Explain lazy sweep caching",
+        "mode": "ask",
+        "status": "idle",
+        "ageSec": 300,
+        "summary": "Explained caching TTL and lazy sweep in notes.md",
+        "files": ["notes.md"]
+      },
+      {
+        "id": "conv-auth",
+        "sessionId": "conv-auth",
+        "title": "Fix OAuth token refresh",
+        "mode": "agent",
+        "status": "running",
+        "ageSec": 10,
+        "summary": "Updating refresh retry logic in auth.ts",
+        "files": ["auth.ts"]
+      }
+    ],
+    "expect": { "target": "existing", "conversationId": "conv-short" }
+  },
+  {
+    "name": "route_followup_cache_md",
+    "category": "routing-existing",
+    "kind": "question",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Eviction\nEntries are evicted in LRU order.\n",
+    "currentLine": "and how does this relate to caching?",
+    "prompt": "and how does this relate to caching?",
+    "conversations": [
+      {
+        "id": "conv-short",
+        "sessionId": "conv-short",
+        "title": "Make parse_items shorter",
+        "mode": "agent",
+        "status": "idle",
+        "ageSec": 120,
+        "summary": "Shortened parse_items in utils.py",
+        "files": ["utils.py"]
+      },
+      {
+        "id": "conv-cache",
+        "sessionId": "conv-cache",
+        "title": "Explain lazy sweep caching",
+        "mode": "ask",
+        "status": "idle",
+        "ageSec": 300,
+        "summary": "Explained caching TTL and lazy sweep in notes.md",
+        "files": ["notes.md"]
+      },
+      {
+        "id": "conv-auth",
+        "sessionId": "conv-auth",
+        "title": "Fix OAuth token refresh",
+        "mode": "agent",
+        "status": "running",
+        "ageSec": 10,
+        "summary": "Updating refresh retry logic in auth.ts",
+        "files": ["auth.ts"]
+      }
+    ],
+    "expect": { "target": "existing", "conversationId": "conv-cache" }
+  },
+  {
+    "name": "route_steer_running_auth",
+    "category": "routing-steer",
+    "kind": "agent",
+    "fileName": "auth.ts",
+    "languageId": "typescript",
+    "before": "async function refreshToken() {\n",
+    "currentLine": "also log a warning when refresh fails",
+    "prompt": "also log a warning when refresh fails",
+    "conversations": [
+      {
+        "id": "conv-short",
+        "sessionId": "conv-short",
+        "title": "Make parse_items shorter",
+        "mode": "agent",
+        "status": "idle",
+        "ageSec": 120,
+        "summary": "Shortened parse_items in utils.py",
+        "files": ["utils.py"]
+      },
+      {
+        "id": "conv-cache",
+        "sessionId": "conv-cache",
+        "title": "Explain lazy sweep caching",
+        "mode": "ask",
+        "status": "idle",
+        "ageSec": 300,
+        "summary": "Explained caching TTL and lazy sweep in notes.md",
+        "files": ["notes.md"]
+      },
+      {
+        "id": "conv-auth",
+        "sessionId": "conv-auth",
+        "title": "Fix OAuth token refresh",
+        "mode": "agent",
+        "status": "running",
+        "ageSec": 10,
+        "summary": "Updating refresh retry logic in auth.ts",
+        "files": ["auth.ts"]
+      }
+    ],
+    "expect": { "target": "existing", "conversationId": "conv-auth" }
+  },
+  {
+    "name": "route_unrelated_new_agent",
+    "category": "routing-new",
+    "kind": "agent",
+    "fileName": "billing.py",
+    "languageId": "python",
+    "before": "def compute_invoice(lines):\n    total = 0\n    for l in lines:\n        total += l.price\n    return total\n",
+    "currentLine": "add tax calculation with rounding",
+    "prompt": "add tax calculation with rounding",
+    "conversations": [
+      {
+        "id": "conv-short",
+        "sessionId": "conv-short",
+        "title": "Make parse_items shorter",
+        "mode": "agent",
+        "status": "idle",
+        "ageSec": 120,
+        "summary": "Shortened parse_items in utils.py",
+        "files": ["utils.py"]
+      },
+      {
+        "id": "conv-cache",
+        "sessionId": "conv-cache",
+        "title": "Explain lazy sweep caching",
+        "mode": "ask",
+        "status": "idle",
+        "ageSec": 300,
+        "summary": "Explained caching TTL and lazy sweep in notes.md",
+        "files": ["notes.md"]
+      },
+      {
+        "id": "conv-auth",
+        "sessionId": "conv-auth",
+        "title": "Fix OAuth token refresh",
+        "mode": "agent",
+        "status": "running",
+        "ageSec": 10,
+        "summary": "Updating refresh retry logic in auth.ts",
+        "files": ["auth.ts"]
+      }
+    ],
+    "expect": { "target": "new" }
+  },
+  {
+    "name": "route_unrelated_new_question",
+    "category": "routing-new",
+    "kind": "question",
+    "fileName": "sql.py",
+    "languageId": "python",
+    "before": "def build_query(table):\n    return f'SELECT * FROM {table}'\n",
+    "currentLine": "is this vulnerable to SQL injection?",
+    "prompt": "is this vulnerable to SQL injection?",
+    "conversations": [
+      {
+        "id": "conv-short",
+        "sessionId": "conv-short",
+        "title": "Make parse_items shorter",
+        "mode": "agent",
+        "status": "idle",
+        "ageSec": 120,
+        "summary": "Shortened parse_items in utils.py",
+        "files": ["utils.py"]
+      },
+      {
+        "id": "conv-cache",
+        "sessionId": "conv-cache",
+        "title": "Explain lazy sweep caching",
+        "mode": "ask",
+        "status": "idle",
+        "ageSec": 300,
+        "summary": "Explained caching TTL and lazy sweep in notes.md",
+        "files": ["notes.md"]
+      },
+      {
+        "id": "conv-auth",
+        "sessionId": "conv-auth",
+        "title": "Fix OAuth token refresh",
+        "mode": "agent",
+        "status": "running",
+        "ageSec": 10,
+        "summary": "Updating refresh retry logic in auth.ts",
+        "files": ["auth.ts"]
+      }
+    ],
+    "expect": { "target": "new" }
+  }
+]

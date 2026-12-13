@@ -1,0 +1,546 @@
+[
+  {
+    "name": "finished_py",
+    "category": "none",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def mul(x, y):\n",
+    "currentLine": "    return x * y",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "finished_js",
+    "category": "none",
+    "fileName": "example.js",
+    "languageId": "javascript",
+    "before": "",
+    "currentLine": "const total = items.reduce((sum, item) => sum + item, 0);",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "regular_comment",
+    "category": "comment-none",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "",
+    "currentLine": "# Helper for integer multiplication",
+    "after": "\ndef mul(x, y):\n    return x * y",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_explain_note",
+    "category": "comment-none",
+    "fileName": "cache.py",
+    "languageId": "python",
+    "before": "def get(self, k):\n",
+    "currentLine": "    # Cache entries expire lazily after 60s",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_section_label",
+    "category": "comment-none",
+    "fileName": "auth.ts",
+    "languageId": "typescript",
+    "before": "function login(req) {\n",
+    "currentLine": "  // Validate input credentials",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_todo_refactor",
+    "category": "comment-none",
+    "fileName": "auth.ts",
+    "languageId": "typescript",
+    "before": "function login(req) {\n  return check(req);\n}\n",
+    "currentLine": "// TODO: refactor token refresh after v2 migration",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_todo_shorten",
+    "category": "comment-none",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "def parse_items(raw):\n    return raw\n",
+    "currentLine": "# TODO: make this shorter later",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_inline_note",
+    "category": "comment-none",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def mul(x, y):\n",
+    "baselineLine": "    return x * y",
+    "currentLine": "    return x * y  # multiply inputs",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_step_label",
+    "category": "comment-none",
+    "fileName": "sort.py",
+    "languageId": "python",
+    "before": "def sort_items(xs):\n",
+    "currentLine": "    # Sort in descending order by score",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_question_todo",
+    "category": "comment-none",
+    "fileName": "api.py",
+    "languageId": "python",
+    "before": "def fetch(url):\n",
+    "currentLine": "    # Should this timeout be configurable?",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "comment_block_note",
+    "category": "comment-none",
+    "fileName": "parser.ts",
+    "languageId": "typescript",
+    "before": "function parse(buf) {\n",
+    "currentLine": "  /* Parse header bytes and check magic */",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "md_normal_prose",
+    "category": "markdown-none",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\n",
+    "currentLine": "This section describes how caching invalidates entries after 60 seconds.",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "md_prose_with_how",
+    "category": "markdown-none",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nThe cache uses a lazy sweep.\n",
+    "currentLine": "This explains what happens when an entry expires.",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "md_heading",
+    "category": "markdown-none",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nSome details.\n\n",
+    "currentLine": "## Eviction policy",
+    "after": "",
+    "expect": { "kind": "none" }
+  },
+  {
+    "name": "plain_mul",
+    "category": "autocomplete",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def mul(x, y):\n",
+    "currentLine": "    I dont remember complete this for me",
+    "after": "",
+    "expect": { "kind": "autocomplete", "replace": true }
+  },
+  {
+    "name": "formula5",
+    "category": "autocomplete",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def calculate(x):\n",
+    "currentLine": "    # insert formula 5 here",
+    "after": "",
+    "expect": { "kind": "autocomplete", "replace": true }
+  },
+  {
+    "name": "incomplete_return",
+    "category": "autocomplete",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n",
+    "currentLine": "    return x +",
+    "after": "",
+    "expect": { "kind": "autocomplete", "replace": false }
+  },
+  {
+    "name": "busy_initial",
+    "category": "autocomplete",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "",
+    "currentLine": "write busy beaver",
+    "after": "",
+    "expect": { "kind": "autocomplete", "replace": true }
+  },
+  {
+    "name": "busy_minor_reuse",
+    "category": "override",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "",
+    "currentLine": "write busy beaver, please; make no mistakes",
+    "after": "",
+    "previous": {
+      "kind": "autocomplete",
+      "fileName": "example.py",
+      "languageId": "python",
+      "before": "",
+      "currentLine": "write busy beaver",
+      "after": ""
+    },
+    "expect": { "kind": "autocomplete", "reuse": true }
+  },
+  {
+    "name": "noise_perlin_override",
+    "category": "override",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "",
+    "currentLine": "generate noise using Perlin",
+    "after": "",
+    "previous": {
+      "kind": "autocomplete",
+      "fileName": "example.py",
+      "languageId": "python",
+      "before": "",
+      "currentLine": "generate noise",
+      "after": ""
+    },
+    "expect": { "kind": "autocomplete", "reuse": false, "replace": true }
+  },
+  {
+    "name": "q_inline_add",
+    "category": "question",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n",
+    "baselineLine": "   return x + y",
+    "currentLine": "   return x + y explain what this is?",
+    "after": "",
+    "expect": {
+      "kind": "question",
+      "cleanup": "range",
+      "restoredLine": "   return x + y",
+      "question": "explain what this is?"
+    }
+  },
+  {
+    "name": "q_second_and_this",
+    "category": "question-followup",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n   return x + y\n\ndef muk(x, y):\n",
+    "baselineLine": "   return x * y",
+    "currentLine": "   return x * y and this",
+    "after": "",
+    "previous": {
+      "kind": "question",
+      "fileName": "example.py",
+      "languageId": "python",
+      "before": "def add(x, y):\n",
+      "currentLine": "   return x + y explain what this is?",
+      "after": ""
+    },
+    "expect": {
+      "kind": "question",
+      "reuse": false,
+      "cleanup": "range",
+      "restoredLine": "   return x * y",
+      "question": "and this"
+    }
+  },
+  {
+    "name": "q_and_how_relate",
+    "category": "question-followup",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n   return x + y\n\ndef muk(x, y):\n",
+    "baselineLine": "   return x * y",
+    "currentLine": "   return x * y and how does it relate here?",
+    "after": "",
+    "previous": {
+      "kind": "question",
+      "fileName": "example.py",
+      "languageId": "python",
+      "before": "def add(x, y):\n",
+      "currentLine": "   return x + y explain what this is?",
+      "after": ""
+    },
+    "expect": {
+      "kind": "question",
+      "reuse": false,
+      "cleanup": "range",
+      "restoredLine": "   return x * y",
+      "question": "and how does it relate here?"
+    }
+  },
+  {
+    "name": "q_relate_full_file",
+    "category": "question-followup",
+    "fileName": "math_ops.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n   return x + y\n\ndef muk(x, y):\n",
+    "baselineLine": "   return x * y",
+    "currentLine": "   return x * y and how does it relate here?",
+    "after": "\n",
+    "previous": {
+      "kind": "question",
+      "fileName": "math_ops.py",
+      "languageId": "python",
+      "before": "def add(x, y):\n",
+      "currentLine": "   return x + y explain what this is?",
+      "after": "\n\ndef muk(x, y):\n   return x * y\n"
+    },
+    "expect": {
+      "kind": "question",
+      "reuse": false,
+      "cleanup": "range",
+      "restoredLine": "   return x * y",
+      "question": "and how does it relate here?"
+    }
+  },
+  {
+    "name": "q_compare_to_add",
+    "category": "question-followup",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n   return x + y\n\ndef muk(x, y):\n",
+    "baselineLine": "   return x * y",
+    "currentLine": "   return x * y compare this to add",
+    "after": "",
+    "previous": {
+      "kind": "question",
+      "fileName": "example.py",
+      "languageId": "python",
+      "before": "def add(x, y):\n",
+      "currentLine": "   return x + y explain what this is?",
+      "after": ""
+    },
+    "expect": {
+      "kind": "question",
+      "reuse": false,
+      "cleanup": "range",
+      "restoredLine": "   return x * y",
+      "question": "compare this to add"
+    }
+  },
+  {
+    "name": "q_comment_line",
+    "category": "question",
+    "fileName": "example.py",
+    "languageId": "python",
+    "before": "def add(x, y):\n   return x + y\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "# explain what this function does?",
+    "after": "",
+    "expect": {
+      "kind": "question",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "explain what this function does?"
+    }
+  },
+  {
+    "name": "md_explain_newline",
+    "category": "markdown-question",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nThe cache invalidates entries after 60 seconds using a lazy sweep.\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "explain this part",
+    "after": "",
+    "expect": {
+      "kind": "question",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "explain this part"
+    }
+  },
+  {
+    "name": "md_explain_inline",
+    "category": "markdown-question",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\n",
+    "baselineLine": "This section describes how caching works.",
+    "currentLine": "This section describes how caching works. explain this part",
+    "after": "",
+    "expect": {
+      "kind": "question",
+      "cleanup": "range",
+      "restoredLine": "This section describes how caching works.",
+      "question": "explain this part"
+    }
+  },
+  {
+    "name": "md_followup_section",
+    "category": "markdown-question",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nThe cache uses a lazy sweep.\n\n# Eviction\nEntries are evicted in LRU order.\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "and how does this relate to caching?",
+    "after": "",
+    "previous": {
+      "kind": "question",
+      "fileName": "notes.md",
+      "languageId": "markdown",
+      "before": "# Caching\nThe cache invalidates entries after 60 seconds using a lazy sweep.\n",
+      "currentLine": "explain this part",
+      "after": ""
+    },
+    "expect": {
+      "kind": "question",
+      "reuse": false,
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "and how does this relate to caching?"
+    }
+  },
+  {
+    "name": "md_question_casual",
+    "category": "markdown-question",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nThe cache uses a lazy sweep.\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "wait does this leak memory if keys are never read?",
+    "after": "",
+    "expect": {
+      "kind": "question",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "wait does this leak memory if keys are never read?"
+    }
+  },
+  {
+    "name": "agent_shorter_line",
+    "category": "agent",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "def parse_items(raw):\n    out = []\n    for x in raw:\n        if x is not None:\n            out.append(str(x).strip())\n    return out\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "make this function shorter",
+    "after": "",
+    "expect": {
+      "kind": "agent",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "make this function shorter"
+    }
+  },
+  {
+    "name": "agent_shorter_inline",
+    "category": "agent",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "",
+    "baselineLine": "def parse_items(raw):",
+    "currentLine": "def parse_items(raw): make this function shorter",
+    "after": "\n    out = []\n    for x in raw:\n        if x is not None:\n            out.append(str(x).strip())\n    return out",
+    "expect": {
+      "kind": "agent",
+      "cleanup": "range",
+      "restoredLine": "def parse_items(raw):",
+      "question": "make this function shorter"
+    }
+  },
+  {
+    "name": "agent_followup_line",
+    "category": "agent-followup",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "def parse_items(raw):\n    return [str(x).strip() for x in raw if x is not None]\n\ndef normalize_keys(d):\n    res = {}\n    for k, v in d.items():\n        res[k.lower()] = v\n    return res\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "and this one as well",
+    "after": "",
+    "previous": {
+      "kind": "agent",
+      "fileName": "utils.py",
+      "languageId": "python",
+      "before": "def parse_items(raw):\n    out = []\n    for x in raw:\n        if x is not None:\n            out.append(str(x).strip())\n    return out\n",
+      "currentLine": "make this function shorter",
+      "after": ""
+    },
+    "expect": {
+      "kind": "agent",
+      "reuse": false,
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "and this one as well"
+    }
+  },
+  {
+    "name": "agent_followup_inline",
+    "category": "agent-followup",
+    "fileName": "utils.py",
+    "languageId": "python",
+    "before": "def parse_items(raw):\n    return [str(x).strip() for x in raw if x is not None]\n\n",
+    "baselineLine": "def normalize_keys(d):",
+    "currentLine": "def normalize_keys(d): and this one as well",
+    "after": "\n    res = {}\n    for k, v in d.items():\n        res[k.lower()] = v\n    return res",
+    "previous": {
+      "kind": "agent",
+      "fileName": "utils.py",
+      "languageId": "python",
+      "before": "def parse_items(raw):\n    out = []\n    for x in raw:\n        if x is not None:\n            out.append(str(x).strip())\n    return out\n",
+      "currentLine": "make this function shorter",
+      "after": ""
+    },
+    "expect": {
+      "kind": "agent",
+      "reuse": false,
+      "cleanup": "range",
+      "restoredLine": "def normalize_keys(d):",
+      "question": "and this one as well"
+    }
+  },
+  {
+    "name": "agent_refactor_timeouts",
+    "category": "agent",
+    "fileName": "api.py",
+    "languageId": "python",
+    "before": "def fetch_user(client, uid):\n    resp = client.get(f'/users/{uid}')\n    return resp.json()\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "refactor this to handle timeouts and retries",
+    "after": "",
+    "expect": {
+      "kind": "agent",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "refactor this to handle timeouts and retries"
+    }
+  },
+  {
+    "name": "agent_md_concise",
+    "category": "markdown-agent",
+    "fileName": "notes.md",
+    "languageId": "markdown",
+    "before": "# Caching\nThe cache stores values in memory and invalidates entries after 60 seconds using a lazy sweep whenever keys are read.\n",
+    "baselineLine": "",
+    "createdLine": true,
+    "currentLine": "make this section more concise",
+    "after": "",
+    "expect": {
+      "kind": "agent",
+      "cleanup": "line",
+      "restoredLine": "",
+      "question": "make this section more concise"
+    }
+  }
+]
