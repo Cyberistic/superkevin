@@ -3,6 +3,9 @@
 .vscode/**
 src/**
 eval/**
+assets/demo.gif
+assets/comment-guard.png
+assets/logo.svg
 node_modules/**
 dist/test/**
 dist/**/*.map
